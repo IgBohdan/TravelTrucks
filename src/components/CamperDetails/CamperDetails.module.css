@@ -110,6 +110,8 @@
 
 .icon {
   font-size: 16px;
+  height: fit-content;
+  display: flex;
 }
 
 .detailList {
@@ -121,6 +123,7 @@
 }
 
 .detailList li {
+  display: flex;
   margin: 5px 0;
   color: var(--color-gray-dark);
   text-wrap: nowrap;
@@ -128,7 +131,7 @@
 }
 
 .reviews .review {
-  border-bottom: 1px solid var(--color-gray-light);
+  /* border-bottom: 1px solid var(--color-gray-light); */
   padding: 10px 0;
   color: var(--color-gray-dark);
 }

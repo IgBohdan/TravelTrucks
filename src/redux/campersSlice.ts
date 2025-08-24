@@ -74,11 +74,7 @@ const campersSlice = createSlice({
         (state, action: PayloadAction<CampersResponse>) => {
           state.loading = false;
           const { items, total } = action.payload;
-          if (action.meta.arg.page === 1) {
-            state.items = items;
-          } else {
-            state.items = [...state.items, ...items];
-          }
+          state.items = items;
           state.total = total;
         }
       )

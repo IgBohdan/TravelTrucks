@@ -5,11 +5,11 @@ import styles from "./CamperPage.module.css";
 import CamperDetails from "../../components/CamperDetails/CamperDetails";
 import Loader from "../../components/Loader/Loader";
 import { fetchCamperById } from "../../redux/campersSlice";
-import type { RootState } from "../../redux/store";
+import type { AppDispatch, RootState } from "../../redux/store";
 
 const CamperPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const { currentCamper, loading, error } = useSelector(
     (state: RootState) => state.campers
   );

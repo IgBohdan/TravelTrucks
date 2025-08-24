@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import styles from "./CatalogPage.module.css";
-import { type RootState } from "../../redux/store";
+import type {  RootState,  AppDispatch } from "../../redux/store";
 import CamperCard from "../../components/CamperCard/CamperCard";
 import FilterForm from "../../components/FilterForm/FilterForm";
 import Loader from "../../components/Loader/Loader";
@@ -9,7 +9,7 @@ import { fetchCampers, resetCampers } from "../../redux/campersSlice";
 import Button from "../../components/ui-kit/Button/Button";
 
 const CatalogPage: React.FC = () => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const { items, total, loading, error } = useSelector(
     (state: RootState) => state.campers
   );

@@ -3,18 +3,18 @@
 }
 
 .triggerButton {
-  padding: 10px 20px;
-  background-color: var(--color-red-light);
-  color: var(--color-white);
-  border: none;
-  border-radius: 25px;
-  font-size: 16px;
-  cursor: pointer;
-  transition: background-color 0.3s;
+  width: 100%;
+  text-align: start;
+  padding: 10px;
+  border:none;
+  border-radius: 4px;
+  font-size: 14px;
+  background: var(--color-gray-lightest);
+  color: var(--color-gray-medium);
 }
 
 .triggerButton:hover {
-  background-color: var(--color-red-primary);
+  /* background-color: var(--color-red-primary); */
 }
 
 .calendarPopup {
@@ -231,7 +231,11 @@
   align-items: center;
   justify-content: center;
   text-align: center;
+  cursor: pointer;
   color: var(--color-black);
+}
+.day:hover{
+  color: var(--color-white);
 }
 
 .selected .day {

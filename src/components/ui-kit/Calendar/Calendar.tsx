@@ -1,17 +1,23 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import styles from "./Calendar.module.css";
 
 interface CalendarProps {
-  onSelectDate?: (date: Date) => void;
+  onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  onBlur?: (event: React.FocusEvent<HTMLInputElement>) => void;
+  name?: string;
+  onSelectDate?: (date: string) => void;
   triggerPosition?: { left: number; top: number };
 }
 
 const Calendar: React.FC<CalendarProps> = ({
+  onChange,
+  onBlur,
+  name,
   onSelectDate,
-  triggerPosition = { left: 0, top: 0 },
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [currentDate, setCurrentDate] = useState(new Date());
+  const calendarRef = useRef<HTMLDivElement>(null);
 
   const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -37,13 +43,27 @@ const Calendar: React.FC<CalendarProps> = ({
   };
 
   const handleDayClick = (day: number | null) => {
-    if (day && onSelectDate) {
+    if (day && (onChange || onSelectDate)) {
       const newDate = new Date(
         currentDate.getFullYear(),
         currentDate.getMonth(),
         day
       );
-      onSelectDate(newDate);
+      const formattedDate = newDate.toISOString().split("T")[0];
+
+      // Trigger onChange for react-hook-form
+      if (onChange && name) {
+        const syntheticEvent = {
+          target: { name, value: formattedDate },
+        } as React.ChangeEvent<HTMLInputElement>;
+        onChange(syntheticEvent);
+      }
+
+      // Trigger onSelectDate for additional handling
+      if (onSelectDate) {
+        onSelectDate(formattedDate);
+      }
+
       setIsOpen(false);
     }
   };
@@ -60,6 +80,45 @@ const Calendar: React.FC<CalendarProps> = ({
     );
   };
 
+  // Close calendar on outside click
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        calendarRef.current &&
+        !calendarRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
+        if (onBlur && name) {
+          const syntheticEvent = { target: { name } } as React.FocusEvent<HTMLInputElement>;
+          onBlur(syntheticEvent);
+        }
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [onBlur, name]);
+
+  // Close calendar on Escape key press
+  useEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        if (onBlur && name) {
+          const syntheticEvent = { target: { name } } as React.FocusEvent<HTMLInputElement>;
+          onBlur(syntheticEvent);
+        }
+      }
+    };
+
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [onBlur, name]);
+
   const monthNames = [
     "January",
     "February",
@@ -72,7 +131,7 @@ const Calendar: React.FC<CalendarProps> = ({
     "September",
     "October",
     "November",
-    "December",
+     "December",
   ];
   const monthYear = `${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
 
@@ -80,15 +139,16 @@ const Calendar: React.FC<CalendarProps> = ({
     <div
       className={styles.calendarContainer}
       style={{
-        left: `${triggerPosition.left}px`,
-        top: `${triggerPosition.top}px`,
+        // left: `${triggerPosition.left}px`,
+        // top: `${triggerPosition.top}px`,
       }}
+      ref={calendarRef}
     >
       <button
         className={styles.triggerButton}
         onClick={() => setIsOpen(!isOpen)}
       >
-        Select Date
+        Booking date*
       </button>
       {isOpen && (
         <div className={styles.calendarPopup}>
@@ -109,8 +169,8 @@ const Calendar: React.FC<CalendarProps> = ({
                         xmlns="http://www.w3.org/2000/svg"
                       >
                         <path
-                          fill-rule="evenodd"
-                          clip-rule="evenodd"
+                          fillRule="evenodd"
+                          clipRule="evenodd"
                           d="M8.70711 0.292893C9.09763 0.683417 9.09763 1.31658 8.70711 1.70711L2.41421 8L8.70711 14.2929C9.09763 14.6834 9.09763 15.3166 8.70711 15.7071C8.31658 16.0976 7.68342 16.0976 7.29289 15.7071L0.292894 8.70711C-0.0976311 8.31658 -0.0976311 7.68342 0.292894 7.29289L7.29289 0.292893C7.68342 -0.097631 8.31658 -0.0976311 8.70711 0.292893Z"
                           fill="#475467"
                         />
@@ -128,8 +188,8 @@ const Calendar: React.FC<CalendarProps> = ({
                         xmlns="http://www.w3.org/2000/svg"
                       >
                         <path
-                          fill-rule="evenodd"
-                          clip-rule="evenodd"
+                          fillRule="evenodd"
+                          clipRule="evenodd"
                           d="M8.29289 19.7071C7.90237 19.3166 7.90237 18.6834 8.29289 18.2929L14.5858 12L8.29289 5.70711C7.90237 5.31658 7.90237 4.68342 8.29289 4.29289C8.68342 3.90237 9.31658 3.90237 9.70711 4.29289L16.7071 11.2929C17.0976 11.6834 17.0976 12.3166 16.7071 12.7071L9.70711 19.7071C9.31658 20.0976 8.68342 20.0976 8.29289 19.7071Z"
                           fill="#475467"
                         />

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import styles from "./CamperCard.module.css";
 import type { RootState } from "../../redux/store";
 import { toggleFavorite } from "../../redux/favoritesSlice";
-import { Camper } from "../../types/camper";
+import type { Camper } from "../../types/camper";
 
 interface CamperCardProps {
   camper: Camper;
