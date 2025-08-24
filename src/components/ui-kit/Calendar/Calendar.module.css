@@ -1,0 +1,250 @@
+.calendarContainer {
+  position: relative;
+}
+
+.triggerButton {
+  padding: 10px 20px;
+  background-color: var(--color-red-light);
+  color: var(--color-white);
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.triggerButton:hover {
+  background-color: var(--color-red-primary);
+}
+
+.calendarPopup {
+  position: absolute;
+  z-index: 1000;
+  margin-top: 5px;
+}
+
+.calendar {
+  box-sizing: border-box;
+  position: absolute;
+  width: 276px;
+  height: 284px;
+  left: 0;
+  top: 0;
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-dark);
+  border-radius: 12px;
+  overflow: hidden; 
+}
+
+
+.background {
+  box-sizing: border-box;
+  position: absolute;
+  width: 276px;
+  height: 284px;
+  left: 0;
+  top: 0;
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-dark);
+}
+
+.arrowContainer {
+  position: absolute;
+  width: 276px;
+  height: 0;
+  left: 120px;
+  top: -28px;
+  z-index: 1001;
+}
+
+.polygon {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  right: 200;
+  top: 2px;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  border-bottom: 2px solid white;
+  transform-origin: center;
+}
+
+
+.inputs {
+  background: var(--color-gray-lightest);
+  border-radius: 2px;
+}
+
+
+.rectangle {
+  position: absolute;
+  width: 276px;
+  height: 274px;
+  left: 0;
+  top: 10px;
+  background: var(--color-white);
+  border-radius: 12px;
+}
+
+
+.divider {
+  box-sizing: border-box;
+  position: absolute;
+  width: 276px;
+  height: 74px;
+  left: 0;
+  top: 0; 
+  border-bottom: 1px solid var(--color-gray-dark);
+  border-radius: 12px 12px 0 0;
+}
+
+
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+  gap: 12px;
+  position: absolute;
+  width: 252px;
+  height: 50px;
+  left: 12px;
+  top: 12px; 
+}
+
+
+.month {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0;
+  gap: 44px;
+  width: 252px;
+  height: 24px;
+}
+
+.monthYear {
+  flex: none;
+  order: 0;
+  align-self: stretch;
+  flex-grow: 0;
+  font-family: "Inter", sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 120%;
+  color: var(--color-black);
+  text-align: center;
+}
+
+
+.arrow {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+  cursor: pointer;
+}
+
+.icon {
+  font-size: 18px;
+  color: var(--color-gray-dark);
+  transition: color 0.2s;
+}
+
+.arrow:hover .icon {
+  color: var(--color-red-primary);
+}
+
+
+.weekdays {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 0;
+  width: 252px;
+  height: 14px;
+  position: absolute;
+  left: 12px;
+  top: 49px; 
+}
+
+
+.weekday {
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+  width: 36px;
+  height: 14px;
+  font-family: "Inter", sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 120%;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: var(--color-gray-dark);
+}
+
+
+.weeks {
+  position: absolute;
+  width: 252px;
+  height: 176px; 
+  left: 12px;
+  top: 88px; 
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+
+.week {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  height: 35px; 
+}
+
+
+.calendarDay {
+  position: relative;
+  flex: 1;
+  background: var(--color-white);
+  border-radius: 2px; 
+}
+
+
+.day {
+  position: absolute;
+  width: 41px;
+  height: 32px;
+  left: calc(50% - 41px / 2 - 0.5px);
+  top: calc(50% - 32px / 2);
+  font-family: "Inter", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 120%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--color-black);
+}
+
+.selected .day {
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+.calendarDay:hover {
+  background: var(--color-gray-dark);
+  border-radius: 32px; 
+}
+
+.selected {
+  background: var(--color-gray-dark);
+  border-radius: 32px;
+}

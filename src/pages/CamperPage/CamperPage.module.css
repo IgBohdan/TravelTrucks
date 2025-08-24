@@ -1,0 +1,49 @@
+.main {
+  background: var(--color-white);
+  padding: 3em;
+}
+
+.content {
+  margin: 0 auto;
+}
+
+.title {
+  font-size: 28px;
+  color: var(--color-black);
+}
+
+.info {
+  display: flex;
+  gap: 10px;
+  margin-top: 0.3em;
+  margin-bottom: 20px;
+  color: var(--color-gray-dark);
+  font-size: 16px;
+}
+
+.location {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-style: italic;
+}
+
+.rating {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+.price {
+  font-weight: bold;
+  font-size: 1.5em;
+  color: var(--color-black);
+}
+
+.error {
+  color: var(--color-red-primary);
+  text-align: center;
+  font-size: 18px;
+}

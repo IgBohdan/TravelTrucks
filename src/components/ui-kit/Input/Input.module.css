@@ -1,0 +1,29 @@
+.inputGroup {
+  margin-bottom: 10px;
+  
+  
+  background: var(--color-white);
+  border-radius: 4px;
+}
+
+.label {
+  display: block;
+  font-size: 14px;
+  color: var(--color-gray-medium);
+  margin-bottom: 5px;
+}
+
+.input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--color-gray-light);
+  border-radius: 4px;
+  font-size: 14px;
+  background: var(--color-gray-lightest);
+  color: var(--color-gray-medium);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-red-primary);
+}

@@ -1,0 +1,35 @@
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 2em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.filterSection {
+  flex: 1;
+  min-width: 250px;
+}
+
+.content {
+  width: 100%;
+  flex: 3;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.error {
+  color: var(--color-red-primary);
+  text-align: center;
+}
+
+.buttonBlock {
+  width: fit-content;
+  display: block;
+  margin: 20px auto;
+}
