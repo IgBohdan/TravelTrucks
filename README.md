@@ -1,69 +1,96 @@
-# React + TypeScript + Vite
+# TravelTrucks Web Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Project Overview
+TravelTrucks is a frontend web application for a camper rental company, built using React with Vite. The application allows users to browse a catalog of campers, filter them based on various criteria, view detailed camper information, add campers to favorites, and book campers via a form. The app integrates with a provided backend API for fetching camper data and supports a seamless user experience with Redux for state management and React Router for navigation.
 
-Currently, two official plugins are available:
+## Key Features
+- **Home Page**: Features a banner with a prominent call-to-action button ("View Now") to navigate to the catalog page.
+- **Catalog Page**: Displays a list of campers with filtering options (location, vehicle type, amenities like AC, kitchen, etc.) and pagination via a "Load More" button. Users can add campers to their favorites list.
+- **Camper Details Page**: Provides detailed information about a selected camper, including a photo gallery, specifications (e.g., transmission, engine, AC), details (e.g., form, length, width), user reviews with a 5-star rating system, and a booking form with success notification.
+- **Favorites**: Persists selected campers across page reloads using Redux.
+- **Filtering**: Performed on the backend via API queries to ensure accurate and efficient data retrieval.
+- **Responsive Design**: Primarily designed for desktop, with optional adaptive styling.
+- **State Management**: Utilizes Redux for managing camper lists, filter states, and favorites.
+- **Routing**: Implemented with React Router for seamless navigation between home (/), catalog (/catalog), and camper details (/catalog/:id) pages.
+- **API Integration**: Uses Axios for making requests to the provided backend API (https://66b1f8e71ca8ad33d4f5f63e.mockapi.io/campers).
+- **Loading States**: Displays loaders during asynchronous API requests for better UX.
+- **Deployment**: Hosted on Vercel or Netlify for live access.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Installation and Setup
+To run the project locally, follow these steps:
 
-## Expanding the ESLint configuration
+1. **Clone the Repository**:
+   ```bash
+   git clone <repository-url>
+   cd traveltrucks
+   ```
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+2. **Install Dependencies**:
+   Ensure you have Node.js installed. Then, run:
+   ```bash
+   npm install
+   ```
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+3. **Run the Development Server**:
+   Start the Vite development server:
+   ```bash
+   npm run dev
+   ```
+   The app will be available at `http://localhost:5173` (or another port if specified).
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+4. **Build for Production**:
+   To create a production build:
+   ```bash
+   npm run build
+   ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+5. **Preview Production Build**:
+   To preview the production build locally:
+   ```bash
+   npm run preview
+   ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Usage
+1. **Home Page**: Click the "View Now" button to navigate to the catalog.
+2. **Catalog Page**:
+   - Use the filter form to search for campers by location, vehicle type, or amenities.
+   - Click "Show more" on a camper card to view its details in a new tab.
+   - Add campers to favorites by clicking the favorite icon.
+   - Click "Load More" to fetch additional campers.
+3. **Camper Details Page**:
+   - View camper details, specifications, and reviews.
+   - Fill out the booking form to reserve a camper; a success notification will appear upon submission.
+4. **Favorites**: Access your saved campers in the catalog, persisted across sessions.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Technologies Used
+- **React**: Frontend framework for building UI components.
+- **Vite**: Fast build tool and development server.
+- **Redux**: State management for campers, filters, and favorites.
+- **React Router**: Client-side routing for navigation.
+- **Axios**: HTTP client for API requests.
+- **CSS Library**: [Specify your choice, e.g., CSS Modules, styled-components, or MUI].
+- **Deployment**: Hosted on Vercel or Netlify.
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## API Endpoints
+The application integrates with the following backend API:
+- **GET /campers**: Retrieves a list of campers with optional query parameters for filtering (e.g., location, vehicle type, amenities).
+- **GET /campers/:id**: Retrieves details for a specific camper by ID.
+
+## Critical Requirements
+- Matches the provided design mockup.
+- No console errors during operation.
+- Backend-based filtering for camper catalog.
+- Correct routing on the deployed site (Vercel/Netlify).
+- Pagination with "Load More" functionality.
+
+## Additional Notes
+- The codebase follows the DRY principle with a component-based architecture.
+- Code is formatted, semantic, and includes comments where necessary.
+- The repository contains no unnecessary files.
+- Buttons include `cursor: pointer` for better UX.
+- Commits are accompanied by clear, descriptive messages.
+
+## Author
+[Your Name]  
+[Your Contact Information, e.g., email or GitHub profile]  
+Developed as a test assignment for TravelTrucks.
